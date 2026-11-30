@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `rymi.agents.listManagedSkus()` lists the managed SKUs the workspace can use. `create` and `update` accept `agent_kind` and `managed_sku_id`.
+
 ## 2.16.1
 
 - `Call.provider_cost` and `provider_cost_breakdown` are typed `| null`: the API returns `null` for calls on a managed agent.

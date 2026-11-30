@@ -3,6 +3,10 @@ import { Agent, AgentToolBinding } from '@rymi/sdk-types';
 
 export interface CreateAgentParams {
     name: string;
+    /** "custom" (you pick the stack) or "managed" (a Rymi Managed SKU with a fixed stack and price). Default custom. */
+    agent_kind?: 'custom' | 'managed';
+    /** Required when agent_kind is "managed": an id from listManagedSkus(). Must be null for custom agents. */
+    managed_sku_id?: string | null;
     /** @deprecated Use system_prompt. This alias is mapped before the request is sent. */
     prompt?: string;
     system_prompt?: string;
@@ -38,6 +42,10 @@ export interface CreateAgentParams {
 
 export interface UpdateAgentParams {
     name?: string;
+    /** "custom" (you pick the stack) or "managed" (a Rymi Managed SKU with a fixed stack and price). Default custom. */
+    agent_kind?: 'custom' | 'managed';
+    /** Required when agent_kind is "managed": an id from listManagedSkus(). Must be null for custom agents. */
+    managed_sku_id?: string | null;
     /** @deprecated Use system_prompt. This alias is mapped before the request is sent. */
     prompt?: string;
     system_prompt?: string;
@@ -299,6 +307,11 @@ export class AgentsResource {
 
     public async llmOptions(): Promise<{ models: any[]; voices: any[] }> {
         return this.client.get('/agents/llm-options');
+    }
+
+    /** Managed SKUs this workspace can use (fixed stack and price per minute), plus ones limited to other countries. */
+    public async listManagedSkus(): Promise<{ skus: Array<Record<string, any>>; restricted: Array<{ id: string; label: string; allowedCountries: string[] | null }>; country: string | null }> {
+        return this.client.get('/managed-skus');
     }
 
     public async generate(data: { prompt: string; options?: Record<string, any> }): Promise<Record<string, any>> {
