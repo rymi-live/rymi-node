@@ -42,10 +42,6 @@ export interface CreateAgentParams {
 
 export interface UpdateAgentParams {
     name?: string;
-    /** "custom" (you pick the stack) or "managed" (a Rymi Managed SKU with a fixed stack and price). Default custom. */
-    agent_kind?: 'custom' | 'managed';
-    /** Required when agent_kind is "managed": an id from listManagedSkus(). Must be null for custom agents. */
-    managed_sku_id?: string | null;
     /** @deprecated Use system_prompt. This alias is mapped before the request is sent. */
     prompt?: string;
     system_prompt?: string;
@@ -312,6 +308,11 @@ export class AgentsResource {
     /** Managed SKUs this workspace can use (fixed stack and price per minute), plus ones limited to other countries. */
     public async listManagedSkus(): Promise<{ skus: Array<Record<string, any>>; restricted: Array<{ id: string; label: string; allowedCountries: string[] | null }>; country: string | null }> {
         return this.client.get('/managed-skus');
+    }
+
+    /** Move an existing agent onto a managed SKU. Keeps its prompt, persona, playbook and tools. */
+    public async applyManagedSku(agentId: string, data: { managed_sku_id: string; language?: string }): Promise<{ status: 'success'; agent_kind: 'managed'; managed_sku_id: string; language?: string }> {
+        return this.client.post(`/agents/${encodeURIComponent(agentId)}/apply-managed-sku`, data);
     }
 
     public async generate(data: { prompt: string; options?: Record<string, any> }): Promise<Record<string, any>> {
