@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.18.1
+
 - `listManagedSkuVoices` voices no longer carry `name`; set the agent's `voice` to a voice's `id`.
 ## 2.18.0
 
