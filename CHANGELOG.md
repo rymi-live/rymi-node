@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `rymi.agents.listManagedSkuVoices(skuId, { language })` lists the voices a managed agent on that SKU can switch to. With a secret key, `listManagedSkus()` no longer returns each SKU's models, fallbacks or default voice, and `agents.retrieve` / `agents.list` leave a managed agent's models out.
+
 ## 2.17.0
 
 - `rymi.agents.listManagedSkus()` lists the managed SKUs the workspace can use. `create` accepts `agent_kind` and `managed_sku_id`, and `rymi.agents.applyManagedSku(id, { managed_sku_id })` moves an existing agent onto a SKU.

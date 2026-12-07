@@ -310,6 +310,12 @@ export class AgentsResource {
         return this.client.get('/managed-skus');
     }
 
+    /** Voices a managed agent on this SKU can switch to, optionally narrowed to one language ("hi-IN" or "hi"). */
+    public async listManagedSkuVoices(skuId: string, params: { language?: string } = {}): Promise<{ managed_sku_id: string; voices: Array<{ id: string; name?: string; label?: string; gender?: string | null; languages?: string[] | null; accent?: string | null; description?: string | null; preview_url?: string | null }> }> {
+        const qs = params.language ? `?language=${encodeURIComponent(params.language)}` : '';
+        return this.client.get(`/managed-skus/${encodeURIComponent(skuId)}/voices${qs}`);
+    }
+
     /** Move an existing agent onto a managed SKU. Keeps its prompt, persona, playbook and tools. */
     public async applyManagedSku(agentId: string, data: { managed_sku_id: string; language?: string }): Promise<{ status: 'success'; agent_kind: 'managed'; managed_sku_id: string; language?: string }> {
         return this.client.post(`/agents/${encodeURIComponent(agentId)}/apply-managed-sku`, data);
