@@ -310,8 +310,8 @@ export class AgentsResource {
         return this.client.get('/managed-skus');
     }
 
-    /** Voices a managed agent on this SKU can switch to, optionally narrowed to one language ("hi-IN" or "hi"). */
-    public async listManagedSkuVoices(skuId: string, params: { language?: string } = {}): Promise<{ managed_sku_id: string; voices: Array<{ id: string; name?: string; label?: string; gender?: string | null; languages?: string[] | null; accent?: string | null; description?: string | null; preview_url?: string | null }> }> {
+    /** Voices a managed agent on this SKU can switch to. Set the agent's `voice` to a voice's `id`. */
+    public async listManagedSkuVoices(skuId: string, params: { language?: string } = {}): Promise<{ managed_sku_id: string; voices: Array<{ id: string; label?: string; gender?: string | null; languages?: string[] | null; accent?: string | null; description?: string | null; preview_url?: string | null }> }> {
         const qs = params.language ? `?language=${encodeURIComponent(params.language)}` : '';
         return this.client.get(`/managed-skus/${encodeURIComponent(skuId)}/voices${qs}`);
     }
