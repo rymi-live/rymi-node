@@ -305,7 +305,7 @@ export class AgentsResource {
         return this.client.get('/agents/llm-options');
     }
 
-    /** Managed SKUs this workspace can use (fixed stack and price per minute), plus ones limited to other countries. */
+    /** Managed SKUs this workspace can use (what each is for, its languages and price per minute), plus ones limited to other countries. */
     public async listManagedSkus(): Promise<{ skus: Array<Record<string, any>>; restricted: Array<{ id: string; label: string; allowedCountries: string[] | null }>; country: string | null }> {
         return this.client.get('/managed-skus');
     }
