@@ -70,12 +70,18 @@ export class TelephonyResource {
     public async requestLine(params: {
         country: 'IN' | 'US';
         handoff?: 'studio' | 'whatsapp' | 'both';
+        /** India only: the answer to "Is your business a bank, NBFC, insurer or other financial service?". `true` is refused with `financial_services`. */
+        financial_services?: boolean;
     }): Promise<{
         line_id: string;
         country: 'IN' | 'US';
         status: string;
         studio_url: string;
         whatsapp_handoff_sent: boolean;
+        /** India: the stored answer; `null` until it is given. */
+        financial_services: boolean | null;
+        /** India: present while the question is unanswered. The line can't activate until it is answered. */
+        financial_services_question?: string;
     }> {
         return this.client.post('/telephony/line/request', params);
     }
