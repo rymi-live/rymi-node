@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.19.0
+
 - `telephony.requestLine` takes `financial_services` (India: is the business a bank, NBFC, insurer or other financial service). The response adds `financial_services`, and `financial_services_question` while an Indian line has no answer.
 
 ## 2.18.1

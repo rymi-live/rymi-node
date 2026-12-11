@@ -1,6 +1,6 @@
 {
   "name": "@rymi/node",
-  "version": "2.18.1",
+  "version": "2.19.0",
   "description": "Node.js SDK for Rymi: build AI voice agents and place outbound phone calls.",
   "license": "MIT",
   "author": "Rymi AI <engineering@rymi.live>",
