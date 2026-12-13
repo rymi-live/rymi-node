@@ -1,6 +1,6 @@
 # @rymi/node
 
-## Unreleased
+## 2.20.0 - 2026-12-14
 
 - `keys.createPublishable` takes `allowed_origins`, and `keys.updatePublishable(id, { allowed_origins })` changes the websites a publishable key works on.
 - `campaigns.results(campaignId)` returns one row per person: contact details, latest outcome, call summary and the answers captured on the call.
