@@ -8,6 +8,8 @@ export interface PublishableKeyRecord {
     allowed_channels: Array<'web' | 'phone'>;
     audience: 'sdk' | 'landing_demo';
     default_from_number: string | null;
+    /** Websites whose pages may use the key. Empty means any website. */
+    allowed_origins: string[];
     created_at: string;
 }
 
@@ -17,6 +19,14 @@ export interface CreatePublishableKeyParams {
     allowed_channels?: Array<'web' | 'phone'>;
     audience?: 'sdk' | 'landing_demo';
     default_from_number?: string | null;
+    /** Websites whose pages may use the key, such as `https://example.com` or `http://localhost:*`. Up to 20; empty means any website. */
+    allowed_origins?: string[];
+}
+
+export interface UpdatePublishableKeyParams {
+    /** Replaces the list. `[]` allows any website. */
+    allowed_origins: string[];
+    label?: string;
 }
 
 export type SecretKeyKind = 'account' | 'workspace';
@@ -65,6 +75,11 @@ export class KeysResource {
 
     public async createPublishable(data: CreatePublishableKeyParams): Promise<CreatePublishableKeyParams & { key: string }> {
         return this.client.post('/keys/publishable', data);
+    }
+
+    /** Change the websites a publishable key works on. */
+    public async updatePublishable(id: string, data: UpdatePublishableKeyParams): Promise<{ key: PublishableKeyRecord }> {
+        return this.client.patch(`/keys/publishable/${id}`, data);
     }
 
     public async revokePublishable(id: string): Promise<{ success: true }> {

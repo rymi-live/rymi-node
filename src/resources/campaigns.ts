@@ -229,6 +229,33 @@ export interface CampaignAttemptListResponse {
     limit: number;
 }
 
+export interface CampaignResultRow {
+    member_id: string;
+    name: string | null;
+    phone: string | null;
+    custom_fields: Record<string, unknown>;
+    member_status: string | null;
+    outcome: string | null;
+    attempts: number;
+    call_id: string | null;
+    call_status: string | null;
+    duration_seconds: number | null;
+    analysis_status: string | null;
+    sentiment: string | null;
+    summary: string | null;
+    answers: Record<string, unknown> | null;
+    error_code: string | null;
+}
+
+export interface CampaignResultsResponse {
+    campaign_status: string | null;
+    results: CampaignResultRow[];
+    total: number;
+    pending: number;
+    offset: number;
+    limit: number;
+}
+
 export interface ListCampaignBatchesParams {
     limit?: number;
     offset?: number;
@@ -432,6 +459,11 @@ export class CampaignsResource {
     /** List a campaign's dial attempts, paginated. */
     public async attempts(campaignId: string, params: ListCampaignAttemptsParams = {}): Promise<CampaignAttemptListResponse> {
         return this.client.get(`/campaigns/${encodeURIComponent(campaignId)}/attempts${buildQuery(params)}`);
+    }
+
+    /** List one result row per campaign member with their latest call outcome, summary, and captured answers. */
+    public async results(campaignId: string, params: { limit?: number; offset?: number } = {}): Promise<CampaignResultsResponse> {
+        return this.client.get(`/campaigns/${encodeURIComponent(campaignId)}/results${buildQuery(params)}`);
     }
 
     /** List a campaign's sweep-claim batches, paginated. */
