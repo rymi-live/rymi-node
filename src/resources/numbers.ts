@@ -41,7 +41,7 @@ export class NumbersResource {
         return this.client.get(`/numbers${query ? `?${query}` : ''}`);
     }
 
-    public async register(number: string, params: { agent_id?: string } = {}): Promise<{ status: 'registered'; number: string; agent_id: string | null; webhook: WebhookProvisionResult | null }> {
+    public async register(number: string, params: { agent_id?: string; sip_trunk_id?: string } = {}): Promise<{ status: 'registered'; number: string; agent_id: string | null; webhook: WebhookProvisionResult | null }> {
         return this.client.post('/numbers', { number, ...params });
     }
 

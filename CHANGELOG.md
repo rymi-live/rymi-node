@@ -1,5 +1,9 @@
 # @rymi/node
 
+## Unreleased
+
+- `numbers.register` takes `sip_trunk_id` to add a number on your own SIP trunk.
+
 ## 2.20.0 - 2026-12-14
 
 - `keys.createPublishable` takes `allowed_origins`, and `keys.updatePublishable(id, { allowed_origins })` changes the websites a publishable key works on.
