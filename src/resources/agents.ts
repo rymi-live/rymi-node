@@ -249,6 +249,42 @@ function normalizeAgentPayload<T extends CreateAgentParams | UpdateAgentParams>(
     };
 }
 
+export interface AgentTest {
+    id: string;
+    title: string;
+    expected: string;
+    from_call_id: string | null;
+}
+
+export interface AgentTestRun {
+    run_id: string;
+    status: 'running' | 'completed' | 'failed';
+    error: string | null;
+    passed: number;
+    failed: number;
+    credits_used: number;
+    started_at: string;
+    completed_at: string | null;
+    /** Failed tests first. `error` means the test could not run; it is not charged. */
+    results: Array<{
+        id: string;
+        title: string;
+        expected: string;
+        status: 'pass' | 'fail' | 'error';
+        reason: string;
+        transcript: Array<{ role: 'agent' | 'caller'; text: string }>;
+    }>;
+}
+
+export interface AgentTests {
+    /** False when agent tests are not switched on for the workspace; the other fields are then missing. */
+    enabled: boolean;
+    tests: AgentTest[];
+    price_credits: number;
+    unsupported_reason: string | null;
+    last_run: AgentTestRun | null;
+}
+
 export class AgentsResource {
     constructor(private client: RymiClient) {}
 
@@ -471,6 +507,47 @@ export class AgentsResource {
      */
     public async undoChange(agentId: string, changeId: string): Promise<{ ok: boolean; changeId: string; agentSnapshot: Agent }> {
         return this.client.post(`/agents/${encodeURIComponent(agentId)}/changes/${encodeURIComponent(changeId)}/undo`, {});
+    }
+
+    /**
+     * Test the saved agent: Rymi chats with it as a few callers and returns a pass/fail list.
+     * Starts a run, waits for it (about a minute) and returns it. Costs credits: see `listTests().price_credits`.
+     * If it is still running after `timeoutMs` (default 5 minutes) the run comes back with status "running";
+     * read it later with `getTestRun`.
+     */
+    public async test(agentId: string, params: { newTests?: boolean; timeoutMs?: number } = {}): Promise<AgentTestRun> {
+        const { run_id } = await this.startTest(agentId, params);
+        const deadline = Date.now() + (params.timeoutMs ?? 300_000);
+        for (;;) {
+            const run = await this.getTestRun(agentId, run_id);
+            if (run.status !== 'running' || Date.now() >= deadline) return run;
+            await new Promise((resolve) => setTimeout(resolve, 2000));
+        }
+    }
+
+    /** Start a test run without waiting for it. `newTests` rewrites Rymi's own tests first. */
+    public async startTest(agentId: string, params: { newTests?: boolean } = {}): Promise<{ run_id: string; status: 'running'; price_credits: number }> {
+        return this.client.post(`/agents/${encodeURIComponent(agentId)}/test`, params.newTests ? { new_tests: true } : {});
+    }
+
+    /** Read a test run: running, completed or failed, with the pass/fail list. */
+    public async getTestRun(agentId: string, runId: string): Promise<AgentTestRun> {
+        return this.client.get(`/agents/${encodeURIComponent(agentId)}/test/${encodeURIComponent(runId)}`);
+    }
+
+    /** The agent's tests, what a run costs, and the last run. */
+    public async listTests(agentId: string): Promise<AgentTests> {
+        return this.client.get(`/agents/${encodeURIComponent(agentId)}/tests`);
+    }
+
+    /** Turn a call into a test. `expected` is one line on what should have happened. */
+    public async addTestFromCall(agentId: string, params: { callId: string; expected: string }): Promise<{ test: AgentTest }> {
+        return this.client.post(`/agents/${encodeURIComponent(agentId)}/tests`, { call_id: params.callId, expected: params.expected });
+    }
+
+    /** Remove a test. */
+    public async deleteTest(agentId: string, testId: string): Promise<{ ok: boolean }> {
+        return this.client.delete(`/agents/${encodeURIComponent(agentId)}/tests/${encodeURIComponent(testId)}`);
     }
 
     /**

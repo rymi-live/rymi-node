@@ -3,6 +3,7 @@
 ## Unreleased
 
 - `numbers.register` takes `sip_trunk_id` to add a number on your own SIP trunk.
+- `agents.test(agentId)` tests the saved agent in text and returns a pass/fail list. Also `startTest`, `getTestRun`, `listTests`, `addTestFromCall` and `deleteTest`.
 
 ## 2.20.0 - 2026-12-14
 
