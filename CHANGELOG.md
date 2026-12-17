@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- `llm_provider` accepts `meta`, for Muse Realtime Voice with your own Meta key.
 - `numbers.register` takes `sip_trunk_id` to add a number on your own SIP trunk.
 - `agents.test(agentId)` tests the saved agent in text and returns a pass/fail list. Also `startTest`, `getTestRun`, `listTests`, `addTestFromCall` and `deleteTest`.
 
