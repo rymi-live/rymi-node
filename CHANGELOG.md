@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `agents.clone(agentId, { workspaceId })` copies an agent into another workspace of the same account. The result carries `workspace_id`, where the copy landed.
+
 ## 2.21.0 - 2026-12-18
 
 - `llm_provider` accepts `meta`, for Muse Realtime Voice with your own Meta key.

@@ -375,9 +375,14 @@ export class AgentsResource {
 
     /**
      * Duplicate an existing agent. The clone gets " (Copy)" appended to its name.
+     * Pass `workspaceId` to copy it into another workspace of the same account
+     * (you need Admin or Editor there). `workspace_id` in the result is where it landed.
      */
-    public async clone(agentId: string): Promise<{ status: 'created'; id: string }> {
-        return this.client.post<{ status: 'created'; id: string }>(`/agents/${encodeURIComponent(agentId)}/clone`, {});
+    public async clone(agentId: string, opts?: { workspaceId?: string }): Promise<{ status: 'created'; id: string; workspace_id: string }> {
+        return this.client.post<{ status: 'created'; id: string; workspace_id: string }>(
+            `/agents/${encodeURIComponent(agentId)}/clone`,
+            opts?.workspaceId ? { workspace_id: opts.workspaceId } : {},
+        );
     }
 
     /**
