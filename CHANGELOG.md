@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.22.0 - 2026-12-20
+
 - `agents.clone(agentId, { workspaceId })` copies an agent into another workspace of the same account. The result carries `workspace_id`, where the copy landed.
 
 ## 2.21.0 - 2026-12-18
