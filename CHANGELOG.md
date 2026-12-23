@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- Knowledge sources can be shared by agents of a workspace: `agents.listWorkspaceKnowledgeSources`, `linkKnowledgeSource`, `unlinkKnowledgeSource`, `replaceKnowledgeSource` and `deleteWorkspaceKnowledgeSource`. `deleteKnowledgeSource(agentId, sourceId)` now keeps a source other agents use.
+- `agents.create` with a `system_prompt` and no `advanced.prompt_mode` makes a `raw` agent that follows the text word for word. `persona` and `playbook` fields alone are written out as one `raw` prompt, which field updates rewrite until someone edits it. Send `prompt_mode: 'builder'` for the old behaviour.
+- `calls.list` takes `agent_id`, `from`, `to`, `min_duration`, `max_duration`, `search` and `kind`, and `status` takes several values separated by commas.
+
 ## 2.22.0 - 2026-12-20
 
 - `agents.clone(agentId, { workspaceId })` copies an agent into another workspace of the same account. The result carries `workspace_id`, where the copy landed.

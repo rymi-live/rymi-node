@@ -4,7 +4,22 @@ export interface ListCallsParams {
     limit?: number;
     offset?: number;
     cursor?: string;
+    /** One status, or several separated by commas. */
     status?: string;
+    /** Only calls handled by this agent. */
+    agent_id?: string;
+    /** Start of range; a date is a whole UTC day, a date-time an exact moment. */
+    from?: string;
+    /** End of range; a date is a whole UTC day, a date-time an exact moment. */
+    to?: string;
+    /** Shortest call to include, in seconds. */
+    min_duration?: number;
+    /** Longest call to include, in seconds. */
+    max_duration?: number;
+    /** Part of a phone number or a fanout id. */
+    search?: string;
+    /** Filter to single calls or multi-recipient fanout calls. */
+    kind?: 'single' | 'fanout';
 }
 
 export interface CallRecord {

@@ -9,6 +9,7 @@ export interface CreateAgentParams {
     managed_sku_id?: string | null;
     /** @deprecated Use system_prompt. This alias is mapped before the request is sent. */
     prompt?: string;
+    /** The agent's whole prompt. A new agent with a prompt runs on it word for word (raw); fields it doesn't cover are added at the end. */
     system_prompt?: string;
     voice?: string;
     persona?: any;
@@ -44,6 +45,7 @@ export interface UpdateAgentParams {
     name?: string;
     /** @deprecated Use system_prompt. This alias is mapped before the request is sent. */
     prompt?: string;
+    /** Replaces a raw agent's prompt. On a builder agent it is added after the generated prompt, unless you also send `advanced: { prompt_mode: 'raw' }`. */
     system_prompt?: string;
     voice?: string;
     persona?: any;
@@ -173,8 +175,14 @@ export interface AgentKnowledgeSource {
     source_uri?: string | null;
     bytes?: number;
     created_at?: string;
+    /** Agents of the workspace that use this source. */
+    used_by?: { id: string; name: string }[];
     [key: string]: any;
 }
+
+export type ReplaceKnowledgeSourceParams =
+    | { kind: 'text'; title?: string; text: string }
+    | { kind: 'url'; title?: string; url: string };
 
 export type AddKnowledgeSourceParams =
     | { kind: 'text'; title: string; text: string }
@@ -468,7 +476,42 @@ export class AgentsResource {
     }
 
     /**
-     * Delete a knowledge source from an agent.
+     * Every knowledge source in the workspace, with the agents using each one.
+     */
+    public async listWorkspaceKnowledgeSources(): Promise<{ sources: AgentKnowledgeSource[] }> {
+        return this.client.get('/knowledge-sources');
+    }
+
+    /**
+     * Use a source the workspace already has in this agent too.
+     */
+    public async linkKnowledgeSource(agentId: string, sourceId: string): Promise<Record<string, any>> {
+        return this.client.post(`/agents/${encodeURIComponent(agentId)}/knowledge-sources/${encodeURIComponent(sourceId)}/link`, {});
+    }
+
+    /**
+     * Stop using a source in this agent. The source stays in the workspace.
+     */
+    public async unlinkKnowledgeSource(agentId: string, sourceId: string): Promise<Record<string, any>> {
+        return this.client.delete(`/agents/${encodeURIComponent(agentId)}/knowledge-sources/${encodeURIComponent(sourceId)}/link`);
+    }
+
+    /**
+     * Replace a source's text or link. Every agent using it gets the new content at once, live calls included.
+     */
+    public async replaceKnowledgeSource(sourceId: string, data: ReplaceKnowledgeSourceParams): Promise<Record<string, any>> {
+        return this.client.put(`/knowledge-sources/${encodeURIComponent(sourceId)}`, data);
+    }
+
+    /**
+     * Delete a source for every agent in the workspace.
+     */
+    public async deleteWorkspaceKnowledgeSource(sourceId: string): Promise<Record<string, any>> {
+        return this.client.delete(`/knowledge-sources/${encodeURIComponent(sourceId)}`);
+    }
+
+    /**
+     * Remove a knowledge source from an agent. It is deleted when no other agent uses it.
      */
     public async deleteKnowledgeSource(agentId: string, sourceId: string): Promise<Record<string, any>> {
         return this.client.delete(`/agents/${encodeURIComponent(agentId)}/knowledge-sources/${encodeURIComponent(sourceId)}`);
