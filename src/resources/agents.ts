@@ -247,6 +247,11 @@ export interface AgentTaskCallParams {
      */
     require_notices?: boolean;
     from_number?: string;
+    /**
+     * Test call: with no `from_number`, dials from a shared Rymi test number (US and
+     * India, up to 5 minutes) to a phone this account has confirmed.
+     */
+    test?: boolean;
 }
 
 export interface AgentTaskCallResponse {
