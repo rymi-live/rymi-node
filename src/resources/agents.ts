@@ -240,6 +240,12 @@ export interface AgentTaskCallParams {
     instructions: string;
     return_fields: AgentTaskCallReturnField[];
     opening_line?: string;
+    /**
+     * Refuse the call (422) unless its greeting says an AI is calling and for whom,
+     * a recorded call plays the recording notice, and the number is not on the
+     * do-not-call list.
+     */
+    require_notices?: boolean;
     from_number?: string;
 }
 
