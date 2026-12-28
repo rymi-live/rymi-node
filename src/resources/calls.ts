@@ -202,7 +202,7 @@ export class CallsResource {
         return this.client.post(`/calls/${encodeURIComponent(callId)}/reprocess`);
     }
 
-    /** Force-end an active call. Irreversible — closes the LiveKit room and triggers post-call processing. */
+    /** Force-end an active call. Irreversible: closes the LiveKit room and hangs up the phone. The call turns `completed`, with its duration and cost, a few seconds later. */
     public async end(callId: string): Promise<{ status: string; id: string; message: string }> {
         return this.client.post(`/calls/${encodeURIComponent(callId)}/end`);
     }
