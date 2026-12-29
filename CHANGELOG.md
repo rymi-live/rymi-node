@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+## 2.24.0 - 2026-12-29
+
+- `calls.end(callId)` now disconnects everyone on the call and hangs up the phone.
 - `agents.placeTaskCall` takes `require_notices`: the call is refused unless its greeting says an AI is calling and for whom, and a recorded call plays the recording notice.
 - `agents.placeTaskCall` takes `test: true`: with no `from_number`, it calls a phone you confirmed from a shared Rymi test number.
 
