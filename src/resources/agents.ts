@@ -356,7 +356,8 @@ export class AgentsResource {
         return this.client.delete<{ status: 'deleted'; id: string }>(`/agents/${encodeURIComponent(agentId)}`);
     }
 
-    public async llmOptions(): Promise<{ models: any[]; voices: any[] }> {
+    /** Models and voices you can pick. `disabled_models` lists the ones Rymi switched off, each with `disabled_reason`. */
+    public async llmOptions(): Promise<{ models: any[]; voices: any[]; disabled_models?: any[] }> {
         return this.client.get('/agents/llm-options');
     }
 

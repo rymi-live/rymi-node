@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `agents.llmOptions()` also returns `disabled_models`: models Rymi switched off, each with `disabled_reason`.
+
 ## 2.24.0 - 2026-12-29
 
 - `calls.end(callId)` now disconnects everyone on the call and hangs up the phone.
