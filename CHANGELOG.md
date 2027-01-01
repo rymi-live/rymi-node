@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 2.25.0 - 2027-01-02
+
 - `agents.llmOptions()` also returns `disabled_models`: models Rymi switched off, each with `disabled_reason`.
 
 ## 2.24.0 - 2026-12-29
