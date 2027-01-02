@@ -228,6 +228,42 @@ export interface AgentChange {
     [key: string]: any;
 }
 
+/** What became of one tool on an agent's calls. Everything but `runs` and `no_answer` counts calls. */
+export interface FlowToolNumbers {
+    calls: number;
+    worked: number;
+    not_worked: number;
+    /** Never worked, and its tries ran out. */
+    out_of_tries: number;
+    /** Never worked, and the call ended or moved on first. */
+    left_midway: number;
+    /** The agent was sent its "It fails" way. */
+    fell_through: number;
+    runs: number;
+    no_answer: number;
+}
+
+export interface AgentFlowNumbers {
+    from: string;
+    to: string;
+    flows: Array<{
+        id: string;
+        name: string;
+        /** One for each stretch of published versions with the same steps, newest first. */
+        periods: Array<{
+            version: string;
+            since: string;
+            until: string | null;
+            live: boolean;
+            on_call: number;
+            flow: Record<string, any>;
+            tools: Record<string, FlowToolNumbers>;
+        }>;
+    }>;
+    /** Calls passed to a person (`agent_id` null) or to another agent. */
+    passed_on: Array<{ agent_id: string | null; name: string | null; calls: number; worked: number }>;
+}
+
 export interface AgentTaskCallReturnField {
     name: string;
     description: string;
@@ -435,6 +471,12 @@ export class AgentsResource {
         } | null;
     }> {
         return this.client.get(`/agents/${encodeURIComponent(agentId)}/pending-publish`);
+    }
+
+    /** Exact counts of what this agent's flows did on its calls. The last 30 days if left out, at most 90. */
+    public async flowNumbers(agentId: string, params: { from?: string; to?: string } = {}): Promise<AgentFlowNumbers> {
+        const query = new URLSearchParams(Object.entries(params).filter((e): e is [string, string] => Boolean(e[1]))).toString();
+        return this.client.get(`/agents/${encodeURIComponent(agentId)}/flow-numbers${query ? `?${query}` : ''}`);
     }
 
     public async listVersions(agentId: string): Promise<{

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- `agents.flowNumbers(agentId, { from, to })` returns exact counts of what an agent's flows did on its calls.
+
 ## 2.25.0 - 2027-01-02
 
 - `agents.llmOptions()` also returns `disabled_models`: models Rymi switched off, each with `disabled_reason`.

@@ -28,6 +28,18 @@ describe('AgentsResource versions', () => {
         );
     });
 
+    it('flowNumbers() asks for the period it was given', async () => {
+        mockJson({ flows: [], passed_on: [] });
+        mockJson({ flows: [], passed_on: [] });
+        const rymi = new Rymi({ apiKey: 'rymi_test' });
+        await rymi.agents.flowNumbers('agent-1');
+        await rymi.agents.flowNumbers('agent-1', { from: '2027-01-01', to: undefined });
+        expect((global.fetch as any).mock.calls.map((c: any) => c[0])).toEqual([
+            'https://api.rymi.live/v1/agents/agent-1/flow-numbers',
+            'https://api.rymi.live/v1/agents/agent-1/flow-numbers?from=2027-01-01',
+        ]);
+    });
+
     it('listVersions() and pointEnvironment() hit the version routes', async () => {
         mockJson({ versions: [], production_version_id: null, staging_version_id: null });
         mockJson({ environment: 'production', version_id: 'ver-1', version: 1 });

@@ -69,7 +69,7 @@ The client exposes one namespace per resource group:
 
 | Namespace | What it does |
 |-----------|--------------|
-| `agents` | Create, update, clone, and configure voice agents; `clone(id, { workspaceId })` copies one into a client workspace of the same account; `pendingPublish(id)` shows a held edit on a phone line from Rymi |
+| `agents` | Create, update, clone, and configure voice agents; `clone(id, { workspaceId })` copies one into a client workspace of the same account; `pendingPublish(id)` shows a held edit on a phone line from Rymi; `flowNumbers(id)` counts what its flows did on calls |
 | `calls` | Place, list, and observe calls; fetch transcripts and recordings |
 | `phoneConfirmation` | `start({ phone })`, `requestCode({ phone })` and `status(phone)` for a shared-test-line destination. `start` returns the WhatsApp link. The phone confirms it by sending the message |
 | `numbers` | Register and attach phone numbers |
